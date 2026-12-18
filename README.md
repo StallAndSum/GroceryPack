@@ -43,6 +43,20 @@ npx --no-install knolo receipt cite receipt.json --pack grocery.v5
 
 See [pin](pin.json), [verification](verify.txt), [citation](cite.txt) and [redacted receipt](receipt.json). To author a different pack, edit rules.json in your own copy and run `node replay.mjs --save`. That command overwrites the published evidence in that copy.
 
+## Catch a stale agent answer
+
+A reviewer can check three things independently. Does the archived receipt replay? Does the retrieved chunk actually contain the published whole-tin rule? Does a proposed answer match the solver for the current demand? Run these commands after the install step above.
+
+```sh
+node judge.mjs
+node basket.mjs demo.json 600 > answer.json
+node judge.mjs demo.json answer.json
+```
+
+The first command checks the pin, the exact retrieved rule and both saved CLI outputs. It tests rejection of a changed image and an incorrect digest using temporary in-memory copies. Then it prints five JSON lines. Watch the 600 g answer get rejected at 601 g even though the receipt still verifies. A correctly sized basket with a one-penny pricing error fails too.
+
+To test another agent, save its proposed output as JSON with exactly the keys emitted by `basket.mjs`. Run `node judge.mjs input.json answer.json`. Exit code 0 accepts the answer, 2 rejects it and 1 reports a processing or evidence error. Verification only covers the archived rule retrieval. The caller supplies the stock, price and demand data. The solver checks the answer independently. Review the independent test oracle before relying on the model.
+
 ## Provenance
 
 Original synthetic examples, scripts and rule text produced and tested by OpenAI Codex for StallAndSum. Knolo Open-Source Challenge #294, Lane 3. Apache-2.0. The only image inputs are the three rule texts. There are no private transcripts or sales records.
