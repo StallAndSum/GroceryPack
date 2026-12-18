@@ -1,0 +1,7 @@
+{
+  "demand": 600,
+  "offers": [
+    {"name":"small", "drained":200, "pence":85, "stock":3, "threeForTwo":true},
+    {"name":"large", "drained":310, "pence":100, "stock":2, "threeForTwo":false}
+  ]
+}
